@@ -42,6 +42,19 @@ body.play .hud .bl{left:calc(14px + env(safe-area-inset-left));bottom:calc(10px 
 #dlt #knob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;
   background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.5);
   transform:translate(-50%,-50%)}
+/* The title screen is a fixed 520x443 box and a phone gives it neither
+   dimension: 375 px across upright, 360-400 px tall on its side. Its flex
+   centring puts the overflow out of reach rather than scrolling, so the logo
+   loses its top and Settings its bottom. Shrink it to fit. The other menus
+   are sized from the viewport and are left alone. */
+@media (max-height:480px){.menu.title>*{transform:scale(.78);transform-origin:center}}
+@media (max-width:560px){.menu.title>*{transform:scale(.7);transform-origin:center}}
+/* Below about 780 px the 1-4 buttons sit on top of the HUD's top-left block
+   (site name and target), so drop that block under them. */
+@media (max-width:780px){
+  body.play .hud .tl{top:calc(52px + env(safe-area-inset-top))}
+  body.play .diag{top:calc(110px + env(safe-area-inset-top))}
+}
 `;
   const BTNS = [
     // id,    label,   kind,        css
