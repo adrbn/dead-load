@@ -287,24 +287,6 @@ body.play .hud .bl{left:calc(14px + env(safe-area-inset-left));bottom:calc(10px 
     window.__dlGap2 = Math.max.apply(null, ring.map((r) => r[2] | 0));
     window.__dlAF2 = Math.max.apply(null, ring.map((r) => r[3] | 0));
     window.__dlGpu2 = Math.max.apply(null, ring.map((r) => r[4] | 0));
-    // iOS impose \u00e0 WebContent un plafond m\u00e9moire qui lui est propre, bien
-    // en dessous de la m\u00e9moire libre de l'appareil, et rien ne l'expose. On
-    // le sonde : une allocation trop grande l\u00e8ve RangeError sans tuer le
-    // process, donc la plus grande qui passe mesure la marge restante.
-    if (tn - (window.__dlProbeT || 0) > 2000) {
-      window.__dlProbeT = tn;
-      let mb = 0;
-      for (const n of [512, 256, 128, 64, 32, 16, 8]) {
-        try { new ArrayBuffer(n * 1048576); mb = n; break; } catch {}
-      }
-      window.__dlProbeMs = Math.round(performance.now() - tn);
-      window.__dlRoom = mb;
-      if (window.__dlRoomMin === undefined || mb < window.__dlRoomMin) {
-        window.__dlRoomMin = mb;
-      }
-      // La sonde elle-m\u00eame prend du temps : ne pas la compter comme un blocage.
-      window.__dlSkipGap = 1;
-    }
     const s = sample();
     if (s) { try { localStorage.setItem(LAST, JSON.stringify(s)); } catch {} }
     if (s && location.search.includes('beacon') && tn - (window.__dlBeaconT || 0) > 1000) {
